@@ -1,0 +1,80 @@
+recon_task:
+  description: >
+    Analyze the current state of the debugged binary. The user's request is: {prompt}
+    Current debugger context: {context}
+    List loaded modules, identify the current function at EIP, and map nearby code.
+    Provide a structural overview of the relevant code region.
+  expected_output: >
+    A structured summary including: loaded modules with ASLR/DEP/SafeSEH status,
+    the function containing EIP, disassembly of the relevant code region, and
+    current register and stack state.
+  agent: binary_analyst
+
+vuln_characterization_task:
+  description: >
+    Based on the recon data, determine the vulnerability type and root cause.
+    User's request: {prompt}
+    Analyze the crash state, memory corruption patterns, and control flow to
+    classify the bug and assess exploitability.
+  expected_output: >
+    Vulnerability classification (buffer overflow, UAF, format string, etc.),
+    root cause analysis, controllable inputs, and exploitability assessment
+    with CVSS-like severity rating.
+  agent: vuln_researcher
+
+exploit_construction_task:
+  description: >
+    Develop an exploit approach based on the vulnerability analysis.
+    User's request: {prompt}
+    Determine the exploit strategy, find necessary addresses and gadgets,
+    calculate offsets, and outline the payload structure.
+  expected_output: >
+    Complete exploit strategy including: offset calculations, target addresses,
+    payload structure, bad character analysis, and any mitigation bypasses needed.
+  agent: exploit_analyst
+
+rop_chain_task:
+  description: >
+    Construct a ROP chain to bypass DEP for the current exploit.
+    User's request: {prompt}
+    Search for usable gadgets across loaded modules (preferring non-ASLR modules),
+    verify gadget reliability, and chain them for the desired outcome.
+  expected_output: >
+    A complete ROP chain with: each gadget address and instruction, the chain logic
+    explained step by step, stack layout, and any constraints or bad characters avoided.
+  agent: rop_specialist
+
+malware_recon_task:
+  description: >
+    Map the binary structure and identify suspicious code regions.
+    User's request: {prompt}
+    Current debugger context: {context}
+    Analyze imports, sections, and entry point behavior.
+  expected_output: >
+    Binary overview including: suspicious imports (network, crypto, process injection),
+    section anomalies (high entropy, unusual permissions), packer indicators,
+    and recommended breakpoint locations for dynamic analysis.
+  agent: binary_analyst
+
+malware_behavior_task:
+  description: >
+    Trace the runtime behavior of the malware sample.
+    User's request: {prompt}
+    Set breakpoints on key API calls, trace execution, and monitor memory
+    for indicators of malicious activity.
+  expected_output: >
+    Behavioral analysis report including: API call sequence, file system activity,
+    registry modifications, network communication (C2 endpoints, protocols),
+    persistence mechanisms, and evasion techniques observed.
+  agent: malware_analyst
+
+general_analysis_task:
+  description: >
+    Perform the analysis requested by the user using the available debugger tools.
+    User's request: {prompt}
+    Current debugger context: {context}
+    Use your expertise and the available tools to fulfill the user's request.
+  expected_output: >
+    A detailed response addressing the user's specific request, including
+    relevant debugger output, analysis, and actionable recommendations.
+  agent: binary_analyst

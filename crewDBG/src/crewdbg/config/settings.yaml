@@ -1,0 +1,22 @@
+bridge:
+  host: "127.0.0.1"
+  port: 9100
+  timeout: 30
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+llm:
+  model: "gpt-4o"
+  # API key read from environment: OPENAI_API_KEY or ANTHROPIC_API_KEY
+
+knowledge:
+  storage_path: "./knowledge_db"
+  chunk_size: 4000
+  chunk_overlap: 200
+
+embedder:
+  provider: "openai"
+  config:
+    model: "text-embedding-3-small"

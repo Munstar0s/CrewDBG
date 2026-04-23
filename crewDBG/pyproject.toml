@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crewdbg"
+version = "0.1.0"
+description = "CrewDBG - AI-powered binary analysis and exploit development for Immunity Debugger"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "crewai>=0.100.0",
+    "crewai-tools>=0.33.0",
+    "fastapi>=0.110.0",
+    "uvicorn>=0.27.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pdfplumber>=0.11.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+]
+
+[project.scripts]
+crewdbg = "crewdbg.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crewdbg"]

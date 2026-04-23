@@ -1,0 +1,1 @@
+# CrewDBG WinDbg Bridge Library
